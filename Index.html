@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>HB 01 - Inspeksi Hydrant</title>
+  <style>
+    :root {
+      --maroon: #7b3f37;
+      --rose-bg: #f6e7e4;
+      --green-ok: #cde7b8;
+      --unchecked-bg: #fcd8cb;
+      --damaged-bg: #ffc95c;
+      --err-bg: #fce8e6;
+      --err-text: #b31412;
+      --text: #1f1f1f;
+      --muted: #5f6368;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 14px 40px;
+      background-color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+    }
+
+    .sheet-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+    }
+
+    .top-banner {
+      background-color: var(--maroon);
+      color: #ffffff;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 13px 16px;
+    }
+
+    .hydrant-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px 26px;
+    }
+
+    .hydrant-svg {
+      width: 230px;
+      height: auto;
+      display: block;
+    }
+
+    .inspect-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .inspect-table th,
+    .inspect-table td {
+      border: 1px solid #9c8f8b;
+      padding: 8px 10px;
+      vertical-align: middle;
+    }
+
+    .section-title-row td {
+      background-color: var(--rose-bg);
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      padding: 7px 10px;
+    }
+
+    .summary-label {
+      background-color: var(--rose-bg);
+      font-weight: 600;
+      width: 23%;
+      text-align: left;
+    }
+
+    .summary-val-white {
+      background-color: #ffffff;
+      font-weight: 700;
+      width: 22%;
+      text-align: center;
+    }
+
+    .summary-val-status {
+      background-color: var(--green-ok);
+      font-weight: 700;
+      width: 32%;
+      text-align: center;
+    }
+
+    .spacer-row td {
+      border: none;
+      padding: 7px 0;
+      background: #ffffff;
+    }
+
+    .param-header th {
+      background-color: var(--maroon);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+      padding: 9px 10px;
+      width: 50%;
+    }
+
+    .param-label {
+      background-color: #fbf4f2;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .param-date {
+      background-color: #ffffff;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .bg-ok {
+      background-color: var(--green-ok);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .bg-unchecked {
+      background-color: var(--unchecked-bg);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .bg-damaged {
+      background-color: var(--damaged-bg);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .alert-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: var(--err-bg);
+      color: var(--err-text);
+      font-size: 12px;
+      display: none;
+    }
+
+    .footer-bar {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn {
+      background: var(--maroon);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sheet-card">
+  <div class="top-banner" id="unitTitle">HB 01</div>
+
+  <div class="hydrant-stage">
+    <svg class="hydrant-svg" viewBox="0 0 260 330" xmlns="http://www.w3.org/2000/svg" aria-label="Hydrant Box">
+      <rect x="64" y="232" width="14" height="86" fill="#e62211"/>
+      <rect x="78" y="232" width="10" height="86" fill="#b81508"/>
+      <rect x="172" y="232" width="14" height="86" fill="#e62211"/>
+      <rect x="186" y="232" width="10" height="86" fill="#b81508"/>
+      <rect x="62" y="242" width="136" height="10" fill="#d41b0c"/>
+
+      <polygon points="42,32 218,32 208,42 52,42" fill="#ff3b28"/>
+      <rect x="52" y="42" width="156" height="8" fill="#c81709"/>
+
+      <rect x="58" y="50" width="144" height="184" rx="2" fill="#f52916"/>
+      <rect x="192" y="50" width="10" height="184" fill="#c51608"/>
+
+      <rect x="70" y="60" width="114" height="164" fill="none" stroke="#ff5c4d" stroke-width="2"/>
+      <rect x="80" y="132" width="5" height="24" rx="2" fill="#d9d9d9" stroke="#7a1209" stroke-width="1"/>
+
+      <text x="128" y="112" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="1">HYDRANT</text>
+
+      <g fill="#9e1106">
+        <rect x="86" y="192" width="22" height="3" rx="1"/>
+        <rect x="86" y="199" width="22" height="3" rx="1"/>
+        <rect x="86" y="206" width="22" height="3" rx="1"/>
+
+        <rect x="148" y="192" width="22" height="3" rx="1"/>
+        <rect x="148" y="199" width="22" height="3" rx="1"/>
+        <rect x="148" y="206" width="22" height="3" rx="1"/>
+      </g>
+    </svg>
+  </div>
+
+  <table class="inspect-table" id="inspectionTable">
+    <tbody>
+      <tr class="section-title-row">
+        <td colspan="4">RINGKASAN STATUS INSPEKSI</td>
+      </tr>
+      <tr>
+        <td class="summary-label">Bulan Pengecekan</td>
+        <td class="summary-val-white" id="bulanVal">-</td>
+        <td class="summary-label">Status</td>
+        <td class="summary-val-status" id="statusVal">-</td>
+      </tr>
+      <tr class="spacer-row">
+        <td colspan="4"></td>
+      </tr>
+      <tr class="param-header">
+        <th colspan="2">Parameter Pemeriksaan</th>
+        <th colspan="2">Hasil / Kondisi</th>
+      </tr>
+    </tbody>
+    <tbody id="paramBody">
+      <tr>
+        <td colspan="2" class="param-label">Tanggal Pengecekan</td>
+        <td colspan="2" class="param-date" id="tanggalVal">-</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert-box" id="alertBox"></div>
+
+  <div class="footer-bar">
+    <span id="metaText">Menyinkronkan dengan spreadsheet...</span>
+    <button class="btn" onclick="syncNow()">Refresh</button>
+  </div>
+</div>
+
+<script>
+  function getConditionClass(text) {
+    const val = String(text || "").trim().toLowerCase();
+    if (!val || val === "-") return "param-date";
+    if (/belum\s*(di\s*)?check|belum\s*dicek|belum/i.test(val)) return "bg-unchecked";
+    if (/rusak|perlu\s*perbaikan|perbaikan|bocor|kurang|tidak\s*baik|tidak\s*normal/i.test(val)) return "bg-damaged";
+    if (/sudah\s*(di\s*)?check|sudah\s*dicek|baik|normal|ok|aman/i.test(val)) return "bg-ok";
+    return "param-date";
+  }
+
+  function syncNow() {
+    document.getElementById('alertBox').style.display = 'none';
+    document.getElementById('metaText').textContent = 'Menyinkronkan dengan spreadsheet...';
+    google.script.run
+      .withSuccessHandler(onSyncSuccess)
+      .withFailureHandler(onSyncFailure)
+      .getSheetHB01Data();
+  }
+
+  function onSyncSuccess(res) {
+    if (!res || res.status !== 'success' || !res.record) {
+      onSyncFailure((res && res.message) || 'Respons sinkronisasi tidak valid.');
+      return;
+    }
+
+    const rec = res.record;
+    document.getElementById('unitTitle').textContent = rec.code || 'HB 01';
+    document.getElementById('bulanVal').textContent = rec.bulanPengecekan || '-';
+
+    const statusEl = document.getElementById('statusVal');
+    const statusText = rec.status || '-';
+    statusEl.textContent = statusText;
+    statusEl.className = 'summary-val-status ' + getConditionClass(statusText);
+
+    const paramBody = document.getElementById('paramBody');
+    let rowsHtml = `
+      <tr>
+        <td colspan="2" class="param-label">Tanggal Pengecekan</td>
+        <td colspan="2" class="param-date">${escapeHtml(rec.tanggalPengecekan || '-')}</td>
+      </tr>
+    `;
+
+    (rec.parameters || []).forEach(function(item) {
+      const valText = item.value || '-';
+      const cls = getConditionClass(valText);
+      rowsHtml += `
+        <tr>
+          <td colspan="2" class="param-label">${escapeHtml(item.label)}</td>
+          <td colspan="2" class="${cls}">${escapeHtml(valText)}</td>
+        </tr>
+      `;
+    });
+
+    paramBody.innerHTML = rowsHtml;
+
+    document.getElementById('metaText').textContent =
+      'Sinkron (' + (rec.fetchMethod || 'Spreadsheet') + ', ' + (rec.totalRows || 0) + ' baris) • ' + (res.updatedAt || '');
+  }
+
+  function onSyncFailure(err) {
+    const alertBox = document.getElementById('alertBox');
+    alertBox.textContent = String(err);
+    alertBox.style.display = 'block';
+    document.getElementById('metaText').textContent = 'Gagal sinkronisasi';
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = String(str);
+    return div.innerHTML;
+  }
+
+  window.onload = syncNow;
+</script>
+
+</body>
+</html>
